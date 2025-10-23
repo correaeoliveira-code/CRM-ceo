@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       String  @id @default(cuid())
+  email    String  @unique
+  name     String
+  role     String
+}
+
+model Contact {
+  id       String   @id @default(cuid())
+  name     String
+  phone    String   @unique
+  email    String?
+  area     String?
+  tags     String   @default("")
+  ownerId  String?
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  contactId String
+  ownerId   String
+  stage     String
+  tags      String   @default("")
+  area      String?
+
+  contact   Contact  @relation(fields: [contactId], references: [id])
+}
+
+model Message {
+  id      String  @id @default(cuid())
+  leadId  String
+  from    String
+  type    String
+  content String
+  ts      DateTime @default(now())
+  read    Boolean  @default(false)
+
+  lead    Lead     @relation(fields: [leadId], references: [id])
+}
+
+model PaymentPlan {
+  id      String @id @default(cuid())
+  leadId  String
+  total   Float
+
+  lead    Lead   @relation(fields: [leadId], references: [id])
+  items   Installment[]
+}
+
+model Installment {
+  id        String   @id @default(cuid())
+  planId    String
+  dueDate   DateTime
+  amount    Float
+  status    String   @default("open")
+
+  plan      PaymentPlan @relation(fields: [planId], references: [id])
+}

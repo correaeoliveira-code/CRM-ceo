@@ -1,0 +1,17 @@
+{
+  "name": "juridico-crm",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "npm run -ws dev",
+    "lint": "npm run -ws lint",
+    "start": "npm run -ws start"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
